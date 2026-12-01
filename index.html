@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d12">
+  <meta name="description" content="Dragon Fight — un duelo minimalista contra un dragón ancestral.">
+  <title>Dragon Fight</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Dragon Fight inicio"><span class="brand-mark">✳</span> DRAGON<span class="muted">/</span>FIGHT</a>
+      <div class="top-meta"><span class="live-dot"></span> ARENA ONLINE <span class="version">V 1.0</span></div>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">UNA LEYENDA. UN ÚLTIMO COMBATE.</p>
+      <h1>DRAGON <span>FIGHT</span></h1>
+      <p class="subhead">El fuego no perdona. Tu voluntad, tampoco.</p>
+    </section>
+
+    <section class="arena" aria-label="Arena de combate">
+      <div class="arena-sky">
+        <div class="stars"></div>
+        <div class="moon"></div>
+        <div class="mountain mountain-back"></div>
+        <div class="mountain mountain-front"></div>
+        <div class="arena-grid"></div>
+        <div class="dragon-wrap" id="dragonWrap">
+          <div class="dragon-aura"></div>
+          <svg class="dragon" viewBox="0 0 360 260" role="img" aria-label="Dragón rojo ancestral">
+            <defs>
+              <linearGradient id="scale" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7657"/><stop offset=".55" stop-color="#bd343b"/><stop offset="1" stop-color="#571f30"/></linearGradient>
+              <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9b303e"/><stop offset="1" stop-color="#351c31"/></linearGradient>
+              <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <path d="M173 116 Q105 35 39 45 Q81 82 51 139 Q105 111 153 157Z" fill="url(#wing)" stroke="#d85a50" stroke-width="3"/>
+            <path d="M178 112 Q231 20 317 31 Q273 72 306 130 Q250 104 198 156Z" fill="url(#wing)" stroke="#d85a50" stroke-width="3"/>
+            <path d="M173 119 Q106 68 65 59 M173 119 Q104 96 62 126 M181 119 Q245 61 298 47 M181 119 Q259 86 297 117" fill="none" stroke="#e66a59" stroke-width="2" opacity=".55"/>
+            <path d="M166 145 Q119 160 96 213 Q153 204 190 170" fill="url(#scale)" stroke="#f07861" stroke-width="2"/>
+            <path d="M189 149 Q236 159 265 208 Q213 204 178 174" fill="url(#scale)" stroke="#f07861" stroke-width="2"/>
+            <path d="M128 143 Q145 104 190 105 Q235 105 251 145 L229 192 Q190 220 150 188Z" fill="url(#scale)" stroke="#ff8a68" stroke-width="3"/>
+            <path d="M150 177 Q183 198 228 176 L216 215 Q184 235 157 211Z" fill="#8e2938" stroke="#e85d50" stroke-width="2"/>
+            <path d="M146 110 Q130 80 153 53 L169 90 L184 48 L193 90 Q219 64 234 83 L225 116" fill="#b83b43" stroke="#ff8a68" stroke-width="3"/>
+            <path d="M151 96 L138 49 L167 82 M205 91 L226 45 L226 99" fill="#eee0c4" stroke="#a94a48" stroke-width="2"/>
+            <path d="M153 119 Q170 105 185 119 L178 132Z M203 117 Q218 104 230 119 L217 132Z" fill="#f7d7a1"/>
+            <ellipse cx="171" cy="121" rx="4" ry="7" fill="#ffcc63" filter="url(#glow)"/>
+            <ellipse cx="215" cy="121" rx="4" ry="7" fill="#ffcc63" filter="url(#glow)"/>
+            <path d="M185 140 Q195 147 205 139" stroke="#481c2a" stroke-width="3" fill="none"/>
+            <path d="M187 149 L192 160 L197 149" fill="#fff0d2"/>
+            <path d="M146 187 L132 227 L150 216 L162 237 L171 204 M224 187 L241 224 L222 214 L210 237 L202 203" fill="#9f303d" stroke="#f07861" stroke-width="2"/>
+            <path d="M166 208 Q181 220 199 208 L194 249 L183 238 L174 250Z" fill="#3e2431" stroke="#b94c4b" stroke-width="2"/>
+            <path d="M182 232 Q169 248 153 251 Q170 255 185 244 Q203 258 221 249 Q201 248 190 232" fill="#bd3c40"/>
+          </svg>
+          <div class="dragon-name">IGNAROTH <span>EL DEVORADOR</span></div>
+        </div>
+        <div class="player" id="player">
+          <div class="player-glow"></div>
+          <svg viewBox="0 0 100 160" aria-label="Caballero" role="img">
+            <path d="M42 38 L58 38 L69 58 L63 94 L37 94 L31 58Z" fill="#aebdca" stroke="#e1e9ed" stroke-width="2"/>
+            <path d="M37 48 L23 60 L29 98 L39 96 L43 67 M63 48 L77 60 L71 98 L61 96 L57 67" fill="#637989" stroke="#b6c6d0" stroke-width="2"/>
+            <path d="M42 88 L58 88 L62 132 L53 132 L49 105 L45 132 L36 132Z" fill="#536a7a" stroke="#aebdca" stroke-width="2"/>
+            <path d="M31 56 L15 88 L21 91 L40 69 M69 56 L85 88 L79 91 L60 69" fill="none" stroke="#aebdca" stroke-width="7"/>
+            <path d="M40 29 Q50 13 60 29 L58 47 L42 47Z" fill="#d5e0e6" stroke="#f0f4f5" stroke-width="2"/>
+            <path d="M41 33 L59 33 L57 40 L43 40Z" fill="#263848"/>
+            <path d="M50 17 L50 3 L55 18" stroke="#d7e2e8" stroke-width="3" fill="none"/>
+            <path d="M81 55 L92 118" stroke="#dce7ed" stroke-width="4" stroke-linecap="round"/>
+            <path d="M77 53 L86 49 L91 55 L82 60Z" fill="#e3edf1"/>
+            <path d="M34 131 L63 131 L67 142 L30 142Z" fill="#263948"/>
+          </svg>
+        </div>
+        <div class="arena-caption left-caption">THE LAST KNIGHT <span>LVL 01</span></div>
+        <div class="arena-caption right-caption">ANCIENT BEAST <span>LVL 99</span></div>
+        <div class="combat-flash" id="combatFlash"></div>
+      </div>
+      <div class="arena-floor"></div>
+      <div class="boss-hud">
+        <div class="hud-heading"><span>IGNAROTH</span><span id="bossHealthText">100 / 100</span></div>
+        <div class="health-track boss-track"><div class="health-fill boss-fill" id="bossHealth"></div></div>
+        <div class="boss-status" id="bossStatus">EL DRAGÓN OBSERVA TUS MOVIMIENTOS</div>
+      </div>
+    </section>
+
+    <section class="dashboard">
+      <article class="panel hero-panel">
+        <div class="panel-title"><span>01 / TU ESTADO</span><span class="class-label">CABALLERO</span></div>
+        <div class="stat-row">
+          <div class="avatar">⚔</div>
+          <div class="hero-info"><strong>EL ÚLTIMO CABALLERO</strong><span>Humano · Guardián del valle</span></div>
+          <div class="level">LVL <b>01</b></div>
+        </div>
+        <div class="metric"><div><span>❤️ VIDA</span><b id="playerHealthText">100 / 100</b></div><div class="health-track"><div class="health-fill player-fill" id="playerHealth"></div></div></div>
+        <div class="metric"><div><span>✦ ENERGÍA</span><b id="energyText">3 / 3</b></div><div class="energy-pips" id="energyPips"><i></i><i></i><i></i></div></div>
+      </article>
+
+      <article class="panel action-panel">
+        <div class="panel-title"><span>02 / ACCIONES</span><span class="turn-label" id="turnLabel">TU TURNO</span></div>
+        <div class="actions">
+          <button class="action primary" id="attackBtn"><span class="action-icon">⚔</span><span><b>ATACAR</b><small>Golpe rápido · 18–25 daño</small></span><kbd>A</kbd></button>
+          <button class="action" id="heavyBtn"><span class="action-icon">✧</span><span><b>GOLPE CARGADO</b><small>Consume 2 energía · 35–45 daño</small></span><kbd>Q</kbd></button>
+          <button class="action" id="healBtn"><span class="action-icon">✚</span><span><b>CURARSE</b><small>Recupera 28 vida · 1 energía</small></span><kbd>E</kbd></button>
+        </div>
+      </article>
+
+      <article class="panel log-panel">
+        <div class="panel-title"><span>03 / CRÓNICA</span><span class="log-live"><i></i> EN VIVO</span></div>
+        <div class="battle-log" id="battleLog" aria-live="polite"><p class="log-entry system"><time>00:00</time><span>El aire se vuelve pesado...</span></p><p class="log-entry"><time>00:01</time><span>IGNAROTH despierta de su letargo.</span></p><p class="log-entry system"><time>00:02</time><span>El combate ha comenzado. Tu turno.</span></p></div>
+      </article>
+    </section>
+
+    <footer class="footer"><span>DRAGON FIGHT <b>© 2026</b></span><span>HECHO PARA VALIENTES <span class="footer-star">✳</span></span><button id="soundBtn" class="sound-btn" aria-label="Activar o desactivar sonido">♫ <span id="soundLabel">SONIDO OFF</span></button></footer>
+  </main>
+  <div class="overlay hidden" id="endOverlay" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+    <div class="result-card"><div class="result-symbol" id="resultSymbol">✦</div><p class="eyebrow" id="resultEyebrow">LA LEYENDA CONTINÚA</p><h2 id="endTitle">VICTORIA</h2><p id="endMessage">El valle vuelve a respirar.</p><button id="restartBtn" class="restart-btn">VOLVER A LUCHAR ↗</button></div>
+  </div>
+  <script src="./game.js"></script>
+</body>
+</html>
