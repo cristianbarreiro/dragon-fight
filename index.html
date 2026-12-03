@@ -12,7 +12,7 @@
   <main class="shell">
     <header class="topbar">
       <a class="brand" href="#" aria-label="Dragon Fight inicio"><span class="brand-mark">✳</span> DRAGON<span class="muted">/</span>FIGHT</a>
-      <div class="top-meta"><span class="live-dot"></span> ARENA ONLINE <span class="version">V 1.1</span></div>
+      <div class="top-meta"><span class="live-dot"></span> ARENA ONLINE <span class="version">V 1.2</span></div>
     </header>
 
     <section class="intro">
@@ -78,8 +78,8 @@
       <div class="arena-floor"></div>
       <div class="boss-hud">
         <div class="hud-heading"><span>IGNAROTH</span><span id="bossHealthText">100 / 100</span></div>
-        <div class="health-track boss-track"><div class="health-fill boss-fill" id="bossHealth"></div></div>
-        <div class="boss-status" id="bossStatus">EL DRAGÓN OBSERVA TUS MOVIMIENTOS</div><div class="phase-tag" id="phaseTag">FASE I · VIGILANTE</div>
+        <div class="health-track boss-track" role="progressbar" aria-label="Vida de Ignaroth" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="health-fill boss-fill" id="bossHealth"></div></div>
+        <div class="boss-status" id="bossStatus" aria-live="polite">EL DRAGÓN OBSERVA TUS MOVIMIENTOS</div><div class="phase-tag" id="phaseTag">FASE I · VIGILANTE</div>
       </div>
     </section>
 
@@ -91,7 +91,7 @@
           <div class="hero-info"><strong>EL ÚLTIMO CABALLERO</strong><span>Humano · Guardián del valle</span></div>
           <div class="level">LVL <b>01</b></div>
         </div>
-        <div class="metric"><div><span>❤️ VIDA</span><b id="playerHealthText">100 / 100</b></div><div class="health-track"><div class="health-fill player-fill" id="playerHealth"></div></div></div>
+        <div class="metric"><div><span>❤️ VIDA</span><b id="playerHealthText">100 / 100</b></div><div class="health-track" role="progressbar" aria-label="Tu vida" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="health-fill player-fill" id="playerHealth"></div></div></div>
         <div class="metric"><div><span>✦ ENERGÍA</span><b id="energyText">3 / 3</b></div><div class="energy-pips" id="energyPips"><i></i><i></i><i></i></div></div>
       </article>
 
@@ -116,6 +116,7 @@
   <div class="overlay hidden" id="endOverlay" role="dialog" aria-modal="true" aria-labelledby="endTitle">
     <div class="result-card"><div class="result-symbol" id="resultSymbol">✦</div><p class="eyebrow" id="resultEyebrow">LA LEYENDA CONTINÚA</p><h2 id="endTitle">VICTORIA</h2><p id="endMessage">El valle vuelve a respirar.</p><button id="restartBtn" class="restart-btn">VOLVER A LUCHAR ↗</button></div>
   </div>
+  <script src="./game-logic.js"></script>
   <script src="./game.js"></script>
 </body>
 </html>
