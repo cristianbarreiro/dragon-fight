@@ -23,11 +23,23 @@ Derrota a **Ignaroth**, el dragón ancestral, antes de que reduzca tu vida a cer
 - Puedes activar efectos de sonido desde el control inferior.
 - El juego incluye registro de combate, animaciones, controles de teclado y diseño responsive.
 
+## Pruebas
+
+Requiere Node.js 18 o superior. Ejecuta la suite con:
+
+```bash
+node --test
+```
+
+Las reglas de combate están aisladas en `game-logic.js`, sin dependencias del navegador, para probar daño, críticos, curación, defensa y fases de forma determinista.
+
 ## Estructura
 
 - `index.html`: interfaz y arena SVG.
 - `style.css`: estética, animaciones y diseño responsive.
-- `game.js`: estado, turnos, combate, acciones y registro de eventos.
+- `game.js`: interfaz, estado visual, turnos, animaciones y registro de eventos.
+- `game-logic.js`: reglas puras del combate y cálculos deterministas.
+- `tests/game-logic.test.js`: pruebas unitarias con el runner nativo de Node.js.
 
 ## Desarrollo
 
