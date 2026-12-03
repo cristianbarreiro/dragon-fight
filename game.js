@@ -49,9 +49,14 @@
     [...els.energyPips.children].forEach((pip, i) => pip.classList.toggle("empty", i >= state.energy));
     els.attack.disabled = state.busy || state.ended || state.playerHp <= 0;
     els.heavy.disabled = state.busy || state.ended || state.energy < 2 || state.playerHp <= 0;
-    els.heal.disabled = state.busy || state.ended || state.energy < 1 || state.playerHp >= 100;\n    els.guard.disabled = state.busy || state.ended || state.guarding;\n    els.guard.querySelector("small").textContent = state.guarding ? "Defensa preparada para el ataque" : "Reduce el próximo daño un 65%";
+    els.heal.disabled = state.busy || state.ended || state.energy < 1 || state.playerHp >= 100;
+    els.guard.disabled = state.busy || state.ended || state.guarding;
+    els.guard.querySelector("small").textContent = state.guarding ? "Defensa preparada para el ataque" : "Reduce el próximo daño un 65%";
     els.turn.textContent = state.busy ? "DRAGÓN..." : state.ended ? "COMBATE FINALIZADO" : "TU TURNO";
-    els.turn.style.color = state.busy ? "#e28a70" : "#8ac7ad";\n    els.phase.textContent = state.phaseTwo ? "FASE II · FURIOSO" : "FASE I · VIGILANTE";\n    els.phase.classList.toggle("enraged", state.phaseTwo);\n    els.dragon.classList.toggle("enraged", state.phaseTwo);
+    els.turn.style.color = state.busy ? "#e28a70" : "#8ac7ad";
+    els.phase.textContent = state.phaseTwo ? "FASE II · FURIOSO" : "FASE I · VIGILANTE";
+    els.phase.classList.toggle("enraged", state.phaseTwo);
+    els.dragon.classList.toggle("enraged", state.phaseTwo);
   }
 
   function animate(element, className, duration = 350) {
@@ -126,7 +131,13 @@
         if (damageBoss(damage, "Golpe cargado")) return;
         dragonTurn();
       }, 240);
-    } else if (kind === "guard") {\n      state.guarding = true;\n      log("Adoptas una postura defensiva. El próximo ataque será amortiguado.", "good");\n      beep(260, .12, "triangle");\n      render();\n      window.setTimeout(dragonTurn, 300);\n    } else if (kind === "heal") {
+    } else if (kind === "guard") {
+      state.guarding = true;
+      log("Adoptas una postura defensiva. El próximo ataque será amortiguado.", "good");
+      beep(260, .12, "triangle");
+      render();
+      window.setTimeout(dragonTurn, 300);
+    } else if (kind === "heal") {
       if (state.energy < 1 || state.playerHp >= 100) { state.busy = false; render(); return; }
       state.energy -= 1;
       const healed = Math.min(28, 100 - state.playerHp);
@@ -176,7 +187,8 @@
 
   els.attack.addEventListener("click", () => playerAction("attack"));
   els.heavy.addEventListener("click", () => playerAction("heavy"));
-  els.heal.addEventListener("click", () => playerAction("heal"));\n  els.guard.addEventListener("click", () => playerAction("guard"));
+  els.heal.addEventListener("click", () => playerAction("heal"));
+  els.guard.addEventListener("click", () => playerAction("guard"));
   $("restartBtn").addEventListener("click", restart);
   $("soundBtn").addEventListener("click", () => {
     soundEnabled = !soundEnabled;
@@ -195,7 +207,8 @@
     switch (event.key.toLowerCase()) {
       case "a": playerAction("attack"); break;
       case "q": playerAction("heavy"); break;
-      case "e": playerAction("heal"); break;\n      case "w": playerAction("guard"); break;\n      case "w": playerAction("guard"); break;
+      case "e": playerAction("heal"); break;
+      case "w": playerAction("guard"); break;
     }
   });
 
