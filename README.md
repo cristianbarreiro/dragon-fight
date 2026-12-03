@@ -1,25 +1,27 @@
 # Dragon Fight ⚔️🐉
 
-Un pequeño juego de combate por turnos construido con **HTML, CSS y JavaScript vanilla**. Sin frameworks, dependencias, build ni servidor.
+Un juego de combate por turnos hecho con **HTML, CSS y JavaScript vanilla**. Sin frameworks, dependencias, build ni servidor.
 
 ## Jugar
 
 Abre `index.html` en un navegador moderno o publica el repositorio con GitHub Pages.
 
-## Cómo se juega
+## Combate
 
-Tu objetivo es derrotar a **Ignaroth**, el dragón ancestral, antes de que reduzca tu vida a cero.
+Derrota a **Ignaroth**, el dragón ancestral, antes de que reduzca tu vida a cero.
 
 | Acción | Tecla | Efecto |
 |---|---|---|
-| Atacar | A | Inflige 18–25 de daño |
+| Atacar | A | Inflige 18–25 de daño; 15% de probabilidad de crítico (daño doble) |
 | Golpe cargado | Q | Consume 2 de energía e inflige 35–45 de daño |
 | Curarse | E | Consume 1 de energía y recupera hasta 28 de vida |
+| Defender | W | Reduce un 65% el siguiente ataque recibido |
 
 - Comienzas con 100 puntos de vida y 3 unidades de energía.
 - Recuperas 1 de energía al finalizar cada ronda.
-- Ignaroth responde a cada acción con un ataque normal o un aliento de fuego.
+- Al bajar al 50% de vida, Ignaroth entra en **Fase II**: aumenta su daño y la frecuencia de su aliento ígneo.
 - Puedes activar efectos de sonido desde el control inferior.
+- El juego incluye registro de combate, animaciones, controles de teclado y diseño responsive.
 
 ## Estructura
 
@@ -27,12 +29,9 @@ Tu objetivo es derrotar a **Ignaroth**, el dragón ancestral, antes de que reduz
 - `style.css`: estética, animaciones y diseño responsive.
 - `game.js`: estado, turnos, combate, acciones y registro de eventos.
 
-## Decisiones
+## Desarrollo
 
-- JavaScript puro para mantener el proyecto fácil de entender y modificar.
-- SVG inline para representar los personajes sin recursos externos.
-- DOM y CSS para animaciones y barras de estado.
-- Aleatoriedad acotada para el daño de combate.
+No necesita instalación. Para jugar localmente, abre `index.html`. Para publicar con GitHub Pages, configura la rama `main` y la carpeta raíz.
 
 ## Licencia
 
