@@ -12,7 +12,7 @@
   <main class="shell">
     <header class="topbar">
       <a class="brand" href="#" aria-label="Dragon Fight inicio"><span class="brand-mark">✳</span> DRAGON<span class="muted">/</span>FIGHT</a>
-      <div class="top-meta"><span class="live-dot"></span> ARENA ONLINE <span class="version">V 1.0</span></div>
+      <div class="top-meta"><span class="live-dot"></span> ARENA ONLINE <span class="version">V 1.1</span></div>
     </header>
 
     <section class="intro">
@@ -79,7 +79,7 @@
       <div class="boss-hud">
         <div class="hud-heading"><span>IGNAROTH</span><span id="bossHealthText">100 / 100</span></div>
         <div class="health-track boss-track"><div class="health-fill boss-fill" id="bossHealth"></div></div>
-        <div class="boss-status" id="bossStatus">EL DRAGÓN OBSERVA TUS MOVIMIENTOS</div>
+        <div class="boss-status" id="bossStatus">EL DRAGÓN OBSERVA TUS MOVIMIENTOS</div><div class="phase-tag" id="phaseTag">FASE I · VIGILANTE</div>
       </div>
     </section>
 
@@ -100,7 +100,8 @@
         <div class="actions">
           <button class="action primary" id="attackBtn"><span class="action-icon">⚔</span><span><b>ATACAR</b><small>Golpe rápido · 18–25 daño</small></span><kbd>A</kbd></button>
           <button class="action" id="heavyBtn"><span class="action-icon">✧</span><span><b>GOLPE CARGADO</b><small>Consume 2 energía · 35–45 daño</small></span><kbd>Q</kbd></button>
-          <button class="action" id="healBtn"><span class="action-icon">✚</span><span><b>CURARSE</b><small>Recupera 28 vida · 1 energía</small></span><kbd>E</kbd></button>
+          <button class="action" id="healBtn"><span class="action-icon">✚</span><span><b>CURARSE</b><small>Recupera hasta 28 vida · 1 energía</small></span><kbd>E</kbd></button>
+          <button class="action guard-action" id="guardBtn"><span class="action-icon">⬡</span><span><b>DEFENDER</b><small>Reduce el próximo daño un 65%</small></span><kbd>W</kbd></button>
         </div>
       </article>
 
