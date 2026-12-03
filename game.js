@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const INITIAL = Object.freeze({ playerHp: 100, bossHp: 100, energy: 3, turn: 1, ended: false, busy: false });
+  const INITIAL = Object.freeze({ playerHp: 100, bossHp: 100, energy: 3, turn: 1, ended: false, busy: false, guarding: false, phaseTwo: false });
   let state = { ...INITIAL };
   let soundEnabled = false;
   let audioContext = null;
@@ -12,7 +12,7 @@
     playerHp: $("playerHealth"), playerHpText: $("playerHealthText"),
     bossHp: $("bossHealth"), bossHpText: $("bossHealthText"),
     energyText: $("energyText"), energyPips: $("energyPips"),
-    attack: $("attackBtn"), heavy: $("heavyBtn"), heal: $("healBtn"),
+    attack: $("attackBtn"), heavy: $("heavyBtn"), heal: $("healBtn"), guard: $("guardBtn"), phase: $("phaseTag"),
     turn: $("turnLabel"), log: $("battleLog"), dragon: $("dragonWrap"),
     player: $("player"), flash: $("combatFlash"), status: $("bossStatus"),
     overlay: $("endOverlay"), soundLabel: $("soundLabel")
@@ -49,9 +49,9 @@
     [...els.energyPips.children].forEach((pip, i) => pip.classList.toggle("empty", i >= state.energy));
     els.attack.disabled = state.busy || state.ended || state.playerHp <= 0;
     els.heavy.disabled = state.busy || state.ended || state.energy < 2 || state.playerHp <= 0;
-    els.heal.disabled = state.busy || state.ended || state.energy < 1 || state.playerHp >= 100;
+    els.heal.disabled = state.busy || state.ended || state.energy < 1 || state.playerHp >= 100;\n    els.guard.disabled = state.busy || state.ended || state.guarding;\n    els.guard.querySelector("small").textContent = state.guarding ? "Defensa preparada para el ataque" : "Reduce el próximo daño un 65%";
     els.turn.textContent = state.busy ? "DRAGÓN..." : state.ended ? "COMBATE FINALIZADO" : "TU TURNO";
-    els.turn.style.color = state.busy ? "#e28a70" : "#8ac7ad";
+    els.turn.style.color = state.busy ? "#e28a70" : "#8ac7ad";\n    els.phase.textContent = state.phaseTwo ? "FASE II · FURIOSO" : "FASE I · VIGILANTE";\n    els.phase.classList.toggle("enraged", state.phaseTwo);\n    els.dragon.classList.toggle("enraged", state.phaseTwo);
   }
 
   function animate(element, className, duration = 350) {
@@ -126,7 +126,7 @@
         if (damageBoss(damage, "Golpe cargado")) return;
         dragonTurn();
       }, 240);
-    } else if (kind === "heal") {
+    } else if (kind === "guard") {\n      state.guarding = true;\n      log("Adoptas una postura defensiva. El próximo ataque será amortiguado.", "good");\n      beep(260, .12, "triangle");\n      render();\n      window.setTimeout(dragonTurn, 300);\n    } else if (kind === "heal") {
       if (state.energy < 1 || state.playerHp >= 100) { state.busy = false; render(); return; }
       state.energy -= 1;
       const healed = Math.min(28, 100 - state.playerHp);
@@ -149,7 +149,7 @@
     els.status.textContent = special ? "IGNAROTH EXHALA FUEGO ANCESTRAL" : "IGNAROTH LANZA UN ZARPAZO";
     animate(els.dragon, "shake");
     animate(els.flash, "hit");
-    log(special ? "¡Aliento ígneo! Recibes " + damage + " de daño." : "Ignaroth contraataca. Recibes " + damage + " de daño.", "damage");
+    log((special ? "¡Aliento ígneo!" : "Ignaroth contraataca.") + (state.phaseTwo ? " Su furia aumenta." : "") + (state.guarding ? "" : "") + " Recibes " + damage + " de daño." + (rawDamage !== damage ? " Tu defensa amortigua el golpe." : ""), "damage");
     beep(special ? 75 : 95, .22, "sawtooth");
     // Recuperas una unidad de energía al final de cada ronda.
     state.energy = Math.min(3, state.energy + 1);
@@ -176,7 +176,7 @@
 
   els.attack.addEventListener("click", () => playerAction("attack"));
   els.heavy.addEventListener("click", () => playerAction("heavy"));
-  els.heal.addEventListener("click", () => playerAction("heal"));
+  els.heal.addEventListener("click", () => playerAction("heal"));\n  els.guard.addEventListener("click", () => playerAction("guard"));
   $("restartBtn").addEventListener("click", restart);
   $("soundBtn").addEventListener("click", () => {
     soundEnabled = !soundEnabled;
@@ -195,7 +195,7 @@
     switch (event.key.toLowerCase()) {
       case "a": playerAction("attack"); break;
       case "q": playerAction("heavy"); break;
-      case "e": playerAction("heal"); break;
+      case "e": playerAction("heal"); break;\n      case "w": playerAction("guard"); break;\n      case "w": playerAction("guard"); break;
     }
   });
 
