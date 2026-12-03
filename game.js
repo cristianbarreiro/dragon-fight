@@ -112,9 +112,10 @@
     if (state.busy || state.ended || state.playerHp <= 0) return;
     state.busy = true;
     if (kind === "attack") {
-      const damage = rand(18, 25);
+      const critical = Math.random() < 0.15;
+      const damage = rand(18, 25) * (critical ? 2 : 1);
       animate(els.player, "slash");
-      log("Desenvainas y atacas con decisión.", "system");
+      log(critical ? "¡GOLPE CRÍTICO! Encuentras un punto débil." : "Desenvainas y atacas con decisión.", critical ? "good" : "system");
       render();
       window.setTimeout(() => {
         if (damageBoss(damage, "Golpe de acero")) return;
@@ -152,18 +153,31 @@
 
   function dragonTurn() {
     if (state.ended) return;
-    const special = Math.random() < .28;
-    const damage = special ? rand(20, 27) : rand(10, 17);
+    const special = Math.random() < (state.phaseTwo ? .42 : .28);
+    const rawDamage = state.phaseTwo
+      ? (special ? rand(24, 32) : rand(15, 21))
+      : (special ? rand(20, 27) : rand(10, 17));
+    const damage = state.guarding ? Math.max(1, Math.floor(rawDamage * .35)) : rawDamage;
+    state.guarding = false;
     state.playerHp = clamp(state.playerHp - damage, 0, 100);
     state.busy = false;
     state.turn += 1;
     els.status.textContent = special ? "IGNAROTH EXHALA FUEGO ANCESTRAL" : "IGNAROTH LANZA UN ZARPAZO";
     animate(els.dragon, "shake");
     animate(els.flash, "hit");
-    log((special ? "¡Aliento ígneo!" : "Ignaroth contraataca.") + (state.phaseTwo ? " Su furia aumenta." : "") + (state.guarding ? "" : "") + " Recibes " + damage + " de daño." + (rawDamage !== damage ? " Tu defensa amortigua el golpe." : ""), "damage");
+    log((special ? "¡Aliento ígneo!" : "Ignaroth contraataca.") +
+      (state.phaseTwo ? " Su furia aumenta." : "") +
+      " Recibes " + damage + " de daño." +
+      (rawDamage !== damage ? " Tu defensa amortigua el golpe." : ""), "damage");
     beep(special ? 75 : 95, .22, "sawtooth");
     // Recuperas una unidad de energía al final de cada ronda.
     state.energy = Math.min(3, state.energy + 1);
+    if (state.bossHp <= 50 && !state.phaseTwo) {
+      state.phaseTwo = true;
+      els.status.textContent = "IGNAROTH DESPIERTA SU FURIA";
+      log("IGNAROTH entra en FASE II. Sus ataques son más peligrosos.", "damage");
+      beep(55, .45, "sawtooth");
+    }
     if (state.playerHp <= 0) {
       log("Tu espada cae al suelo. La oscuridad vence.", "damage");
       finish(false);
