@@ -1,0 +1,29 @@
+name: Dragon Fight checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Combat logic tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          node --check game.js
+          node --check game-logic.js
+          node --check tests/game-logic.test.js
+      - name: Run combat unit tests
+        run: node --test
