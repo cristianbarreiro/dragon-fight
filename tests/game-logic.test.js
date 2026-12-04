@@ -4,6 +4,15 @@ const assert = require("node:assert/strict");
 const Logic = require("../game-logic.js");
 function sequence(...values) { let index = 0; return () => values[Math.min(index++, values.length - 1)]; }
 
+test("saved combat state is restored only when schema and values are valid", () => {
+  const saved = { version: 1, state: { playerHp: 72, bossHp: 45, energy: 2, turn: 4, ended: false, guarding: true, phaseTwo: true } };
+  assert.deepEqual(Logic.restoreState(saved), { playerHp: 72, bossHp: 45, energy: 2, turn: 4, ended: false, busy: false, guarding: true, phaseTwo: true });
+  assert.equal(Logic.restoreState(null), null);
+  assert.equal(Logic.restoreState({ version: 2, state: saved.state }), null);
+  assert.equal(Logic.restoreState({ version: 1, state: { ...saved.state, playerHp: 101 } }), null);
+  assert.equal(Logic.restoreState({ version: 1, state: { ...saved.state, phaseTwo: false } }), null);
+});
+
 test("integer rolls include both bounds", () => {
   assert.equal(Logic.rollInt(2, 5, () => 0), 2);
   assert.equal(Logic.rollInt(2, 5, () => 0.999999), 5);
