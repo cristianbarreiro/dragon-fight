@@ -41,6 +41,57 @@
     while (els.log.children.length > 24) els.log.firstElementChild.remove();
   }
 
+  const SAVE_KEY = "dragon-fight-save-v1";
+
+  function saveGame() {
+    if (state.busy) return;
+    try {
+      const entries = [...els.log.children].slice(-24).map((entry) => ({
+        className: entry.className, time: entry.querySelector("time")?.textContent || "",
+        message: entry.querySelector("span")?.textContent || ""
+      }));
+      const snapshot = {
+        version: 1,
+        state: { playerHp: state.playerHp, bossHp: state.bossHp, energy: state.energy, turn: state.turn, ended: state.ended, guarding: state.guarding, phaseTwo: state.phaseTwo },
+        logSeconds, soundEnabled, entries
+      };
+      window.localStorage.setItem(SAVE_KEY, JSON.stringify(snapshot));
+    } catch (_) { /* Storage may be unavailable; the game remains playable. */ }
+  }
+
+  function restoreGame() {
+    try {
+      const raw = window.localStorage.getItem(SAVE_KEY);
+      if (!raw) return false;
+      const snapshot = JSON.parse(raw);
+      const restored = Logic.restoreState(snapshot);
+      if (!restored) { window.localStorage.removeItem(SAVE_KEY); return false; }
+      state = restored;
+      logSeconds = Number.isInteger(snapshot.logSeconds) && snapshot.logSeconds >= 0 ? snapshot.logSeconds : 0;
+      soundEnabled = snapshot.soundEnabled === true;
+      els.soundLabel.textContent = soundEnabled ? "SONIDO ON" : "SONIDO OFF";
+      $("soundBtn").setAttribute("aria-pressed", String(soundEnabled));
+      $("soundBtn").style.color = soundEnabled ? "#e9bd77" : "";
+      els.log.replaceChildren();
+      if (Array.isArray(snapshot.entries)) {
+        snapshot.entries.slice(-24).forEach((entry) => {
+          if (!entry || typeof entry.message !== "string" || typeof entry.time !== "string") return;
+          const row = document.createElement("p");
+          row.className = ["log-entry", "system", "good", "damage"].includes(entry.className) ? entry.className : "log-entry";
+          const time = document.createElement("time"); time.textContent = entry.time;
+          const message = document.createElement("span"); message.textContent = entry.message;
+          row.append(time, message); els.log.append(row);
+        });
+      }
+      els.status.textContent = state.phaseTwo ? "IGNAROTH ARDE EN FURIA" : "EL DRAGÓN OBSERVA TUS MOVIMIENTOS";
+      if (state.ended) finish(state.bossHp === 0);
+      else { log("Partida recuperada desde este dispositivo.", "system"); render(); }
+      return true;
+    } catch (_) {
+      try { window.localStorage.removeItem(SAVE_KEY); } catch (_) { /* Ignore unavailable storage. */ }
+      return false;
+    }
+  }
   function render() {
     els.playerHp.style.width = state.playerHp + "%";
     els.playerHp.parentElement.setAttribute("aria-valuenow", String(state.playerHp));
@@ -60,6 +111,7 @@
     els.phase.textContent = state.phaseTwo ? "FASE II · FURIOSO" : "FASE I · VIGILANTE";
     els.phase.classList.toggle("enraged", state.phaseTwo);
     els.dragon.classList.toggle("enraged", state.phaseTwo);
+    saveGame();
   }
 
   function animate(element, className, duration = 350) {
@@ -228,5 +280,5 @@
     }
   });
 
-  render();
+  if (!restoreGame()) render();
 })();
