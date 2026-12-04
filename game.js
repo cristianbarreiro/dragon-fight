@@ -24,7 +24,7 @@
   function timestamp() {
     const m = Math.floor(logSeconds / 60).toString().padStart(2, "0");
     const s = (logSeconds % 60).toString().padStart(2, "0");
-    logSeconds += rand(2, 5);
+    logSeconds += Logic.rollInt(2, 5);
     return m + ":" + s;
   }
 
@@ -52,7 +52,7 @@
     [...els.energyPips.children].forEach((pip, i) => pip.classList.toggle("empty", i >= state.energy));
     els.attack.disabled = state.busy || state.ended || state.playerHp <= 0;
     els.heavy.disabled = state.busy || state.ended || state.energy < 2 || state.playerHp <= 0;
-    els.heal.disabled = state.busy || state.ended || state.energy < 1 || state.playerHp >= 100;
+    els.heal.disabled = state.busy || state.ended || state.energy < 1 || state.playerHp >= Logic.PLAYER.maxHp;
     els.guard.disabled = state.busy || state.ended || state.guarding || state.playerHp <= 0;
     els.guard.querySelector("small").textContent = state.guarding ? "Defensa preparada para el ataque" : "Reduce el próximo daño un 65%";
     els.turn.textContent = state.busy ? "DRAGÓN..." : state.ended ? "COMBATE FINALIZADO" : "TU TURNO";
@@ -141,7 +141,7 @@
       render();
       window.setTimeout(dragonTurn, 300);
     } else if (kind === "heal") {
-      if (state.energy < 1 || state.playerHp >= 100) { state.busy = false; render(); return; }
+      if (state.energy < 1 || state.playerHp >= Logic.PLAYER.maxHp) { state.busy = false; render(); return; }
       state.energy -= 1;
       const healed = Logic.calculateHealing(state.playerHp);
       state.playerHp += healed;
@@ -193,6 +193,7 @@
     els.log.replaceChildren();
     els.status.textContent = "EL DRAGÓN OBSERVA TUS MOVIMIENTOS";
     els.overlay.classList.add("hidden");
+    els.attack.focus();
     log("El aire se vuelve pesado...", "system");
     log("IGNAROTH despierta de su letargo.", "");
     log("El combate ha comenzado. Tu turno.", "system");
@@ -207,6 +208,7 @@
   $("soundBtn").addEventListener("click", () => {
     soundEnabled = !soundEnabled;
     els.soundLabel.textContent = soundEnabled ? "SONIDO ON" : "SONIDO OFF";
+    $("soundBtn").setAttribute("aria-pressed", String(soundEnabled));
     $("soundBtn").style.color = soundEnabled ? "#e9bd77" : "";
     if (soundEnabled) beep(440, .1);
   });
@@ -217,7 +219,7 @@
       return;
     }
     const target = event.target;
-    if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement) return;
+    if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement || target.isContentEditable) return;
     switch (event.key.toLowerCase()) {
       case "a": playerAction("attack"); break;
       case "q": playerAction("heavy"); break;
