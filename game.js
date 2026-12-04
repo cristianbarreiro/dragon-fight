@@ -183,7 +183,7 @@
       finish(false);
       return;
     }
-    els.status.textContent = "EL DRAGÓN OBSERVA TUS MOVIMIENTOS";
+    els.status.textContent = state.phaseTwo ? "IGNAROTH ARDE EN FURIA" : "EL DRAGÓN OBSERVA TUS MOVIMIENTOS";
     render();
   }
 
@@ -215,7 +215,7 @@
   window.addEventListener("keydown", (event) => {
     if (event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
     if (!els.overlay.classList.contains("hidden")) {
-      if (event.key === "Enter" || event.key.toLowerCase() === "r") restart();
+      if (event.key.toLowerCase() === "r") restart();
       return;
     }
     const target = event.target;
