@@ -4,6 +4,11 @@ const assert = require("node:assert/strict");
 const Logic = require("../game-logic.js");
 function sequence(...values) { let index = 0; return () => values[Math.min(index++, values.length - 1)]; }
 
+test("integer rolls include both bounds", () => {
+  assert.equal(Logic.rollInt(2, 5, () => 0), 2);
+  assert.equal(Logic.rollInt(2, 5, () => 0.999999), 5);
+});
+
 test("normal attack stays within its documented damage range", () => {
   assert.deepEqual(Logic.calculatePlayerAttack(sequence(0.9, 0)), { damage: 18, critical: false });
   assert.deepEqual(Logic.calculatePlayerAttack(sequence(0.9, 0.999)), { damage: 25, critical: false });
