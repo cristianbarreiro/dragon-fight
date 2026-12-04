@@ -77,7 +77,7 @@
         snapshot.entries.slice(-24).forEach((entry) => {
           if (!entry || typeof entry.message !== "string" || typeof entry.time !== "string") return;
           const row = document.createElement("p");
-          row.className = ["log-entry", "system", "good", "damage"].includes(entry.className) ? entry.className : "log-entry";
+          row.className = ["log-entry", "log-entry system", "log-entry good", "log-entry damage"].includes(entry.className) ? entry.className : "log-entry";
           const time = document.createElement("time"); time.textContent = entry.time;
           const message = document.createElement("span"); message.textContent = entry.message;
           row.append(time, message); els.log.append(row);
