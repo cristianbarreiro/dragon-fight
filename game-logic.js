@@ -24,7 +24,18 @@ const DragonFightLogic = (() => {
     return { damage, rawDamage, special, guarded: guarding };
   }
   function shouldEnrage(bossHp, phaseTwo = false) { return !phaseTwo && bossHp <= DRAGON.phaseTwoThreshold; }
-  return Object.freeze({ PLAYER, DRAGON, clamp, rollInt, calculatePlayerAttack, calculateHeavyAttack, calculateHealing, calculateDragonAttack, shouldEnrage });
+  function restoreState(candidate) {
+    if (!candidate || typeof candidate !== "object" || candidate.version !== 1 || !candidate.state) return null;
+    const value = candidate.state;
+    const validNumber = (number, min, max) => Number.isInteger(number) && number >= min && number <= max;
+    if (!validNumber(value.playerHp, 0, PLAYER.maxHp) || !validNumber(value.bossHp, 0, PLAYER.maxHp) ||
+        !validNumber(value.energy, 0, PLAYER.maxEnergy) || !validNumber(value.turn, 1, 1000000) ||
+        typeof value.ended !== "boolean" || typeof value.guarding !== "boolean" || typeof value.phaseTwo !== "boolean") return null;
+    if (value.ended !== (value.playerHp === 0 || value.bossHp === 0)) return null;
+    if (value.phaseTwo !== (value.bossHp <= DRAGON.phaseTwoThreshold)) return null;
+    return { playerHp: value.playerHp, bossHp: value.bossHp, energy: value.energy, turn: value.turn, ended: value.ended, busy: false, guarding: value.guarding, phaseTwo: value.phaseTwo };
+  }
+  return Object.freeze({ PLAYER, DRAGON, clamp, rollInt, calculatePlayerAttack, calculateHeavyAttack, calculateHealing, calculateDragonAttack, shouldEnrage, restoreState });
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = DragonFightLogic;
 else window.DragonFightLogic = DragonFightLogic;
