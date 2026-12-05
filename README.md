@@ -32,7 +32,7 @@ Requiere Node.js 18 o superior. Ejecuta la suite con:
 node --test
 ```
 
-Las reglas de combate están aisladas en `game-logic.js`, sin dependencias del navegador, para probar daño, críticos, curación, defensa, fases y validación de partidas guardadas de forma determinista. El guardado utiliza una versión de esquema y descarta datos inválidos.
+Las reglas de combate están aisladas en `game-logic.js`, sin dependencias del navegador, para probar daño, críticos, curación, defensa, fases y validación de partidas guardadas de forma determinista. El guardado utiliza una versión de esquema y descarta datos inválidos. La validación contempla también victorias con un golpe letal durante la Fase I y derrotas antes de que el dragón alcance la Fase II.
 
 ## Estructura
 
