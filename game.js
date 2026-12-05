@@ -262,6 +262,7 @@
     els.soundLabel.textContent = soundEnabled ? "SONIDO ON" : "SONIDO OFF";
     $("soundBtn").setAttribute("aria-pressed", String(soundEnabled));
     $("soundBtn").style.color = soundEnabled ? "#e9bd77" : "";
+    saveGame();
     if (soundEnabled) beep(440, .1);
   });
   window.addEventListener("keydown", (event) => {
