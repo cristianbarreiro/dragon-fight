@@ -13,6 +13,23 @@ test("saved combat state is restored only when schema and values are valid", () 
   assert.equal(Logic.restoreState({ version: 1, state: { ...saved.state, phaseTwo: false } }), null);
 });
 
+test("a lethal phase-one hit remains restorable after victory", () => {
+  const victory = { version: 1, state: { playerHp: 34, bossHp: 0, energy: 1, turn: 3, ended: true, guarding: false, phaseTwo: false } };
+  assert.deepEqual(Logic.restoreState(victory), { ...victory.state, busy: false });
+});
+
+test("a defeat before phase two remains restorable", () => {
+  const defeat = { version: 1, state: { playerHp: 0, bossHp: 76, energy: 2, turn: 5, ended: true, guarding: false, phaseTwo: false } };
+  assert.deepEqual(Logic.restoreState(defeat), { ...defeat.state, busy: false });
+});
+
+test("rejects impossible terminal and phase combinations", () => {
+  const base = { version: 1, state: { playerHp: 30, bossHp: 45, energy: 2, turn: 4, ended: false, guarding: false, phaseTwo: true } };
+  assert.equal(Logic.restoreState({ ...base, state: { ...base.state, playerHp: 0, bossHp: 0, ended: true } }), null);
+  assert.equal(Logic.restoreState({ ...base, state: { ...base.state, bossHp: 45, phaseTwo: false } }), null);
+  assert.equal(Logic.restoreState({ ...base, state: { ...base.state, bossHp: 70, phaseTwo: true } }), null);
+});
+
 test("integer rolls include both bounds", () => {
   assert.equal(Logic.rollInt(2, 5, () => 0), 2);
   assert.equal(Logic.rollInt(2, 5, () => 0.999999), 5);
