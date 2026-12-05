@@ -31,8 +31,13 @@ const DragonFightLogic = (() => {
     if (!validNumber(value.playerHp, 0, PLAYER.maxHp) || !validNumber(value.bossHp, 0, PLAYER.maxHp) ||
         !validNumber(value.energy, 0, PLAYER.maxEnergy) || !validNumber(value.turn, 1, 1000000) ||
         typeof value.ended !== "boolean" || typeof value.guarding !== "boolean" || typeof value.phaseTwo !== "boolean") return null;
-    if (value.ended !== (value.playerHp === 0 || value.bossHp === 0)) return null;
-    if (value.phaseTwo !== (value.bossHp <= DRAGON.phaseTwoThreshold)) return null;
+    const playerDefeated = value.playerHp === 0;
+    const dragonDefeated = value.bossHp === 0;
+    if (playerDefeated && dragonDefeated) return null;
+    if (value.ended !== (playerDefeated || dragonDefeated)) return null;
+    // A lethal player hit can defeat the dragon before its turn triggers Phase II.
+    if (value.phaseTwo && value.bossHp > DRAGON.phaseTwoThreshold) return null;
+    if (!value.phaseTwo && value.bossHp <= DRAGON.phaseTwoThreshold && !(value.ended && dragonDefeated)) return null;
     return { playerHp: value.playerHp, bossHp: value.bossHp, energy: value.energy, turn: value.turn, ended: value.ended, busy: false, guarding: value.guarding, phaseTwo: value.phaseTwo };
   }
   return Object.freeze({ PLAYER, DRAGON, clamp, rollInt, calculatePlayerAttack, calculateHeavyAttack, calculateHealing, calculateDragonAttack, shouldEnrage, restoreState });
